@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <h2>{{ usuario.first_name }} {{ usuario.last_name }}</h2>
+
+    <div class="mb-3">
+
+        <img src="{{ usuario.picture_large }}">
+        <img src="{{ usuario.picture_medium }}">
+        <img src="{{ usuario.picture_thumbnail }}">
+
+    </div>
+    <p><strong>Edad:</strong> {{ usuario.age }}</p>
+    <p><strong>Género:</strong> {{ usuario.gender }}</p>
+    <p><strong>País:</strong> {{ usuario.country }}</p>
+    <p><strong>Ciudad:</strong> {{ usuario.city }}</p>
+    <p><strong>Correo:</strong> {{ usuario.email }}</p>
+    <p><strong>Teléfono:</strong> {{ usuario.phone }}</p>
+    <p><strong>Celular:</strong> {{ usuario.cell }}</p>
+    <p><strong>Fecha de nacimiento:</strong> {{ usuario.birth_date }}</p>
+
+    <a href="{% url 'usuarios' %}" class="btn btn-primary mt-3">
+        Volver
+    </a>
+
+</div>
+
+{% endblock content %}

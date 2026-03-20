@@ -1,44 +1,43 @@
 import requests
+from datetime import datetime
 
 from ..models import Prueba2
 
-API_URL = "https://pokeapi.co/api/v2/pokemon?limit=20"
+URL_API = "https://randomuser.me/api/?page=1&results=50&seed=abc"
 
 
-def get_pokemons() -> list:
-    response = requests.get(API_URL)
-    if response.status_code != 200:
-        print(f"Error en la matriz, y al obtener los pokemons: {response.status_code}")
+def obtener_usuarios():
+    respuesta = requests.get(URL_API)
+
+    if respuesta.status_code != 200:
+        print("Error al obtener usuarios")
         return []
-    return response.json().get("results", [])
+
+    return respuesta.json().get("results", [])
 
 
-def load_pokemons():
+def cargar_usuarios():
     if Prueba2.objects.count():
-        return "Pokemons Cargados"
-    pokemons = get_pokemons()
-    count = 0
-    for pokemon in pokemons:
-        detail_response = requests.get(pokemon["url"])
-        if detail_response.status_code != 200:
-            continue
-        data = detail_response.json()
+        return "Usuarios ya cargados"
 
-        abilities = ", ".join([a["ability"]["name"] for a in data["abilities"]])
-        moves = ", ".join([m["move"]["name"] for m in data["moves"][:10]])
+    usuarios = obtener_usuarios()
 
-        stats = {s["stat"]["name"]: s["base_stat"] for s in data["stats"]}
-
+    for usuario in usuarios:
+        fecha = usuario["dob"]["date"]
+        fecha_convertida = datetime.fromisoformat(fecha.replace("Z", "+00:00"))
         Prueba2.objects.create(
-            name=data["name"],
-            height=data["height"],
-            weight=data["weight"],
-            image=data["sprites"]["front_default"],
-            abilities=abilities,
-            moves=moves,
-            hp=stats.get("hp", 0),
-            attack=stats.get("attack", 0),
-            defense=stats.get("defense", 0),
+            first_name=usuario["name"]["first"],
+            last_name=usuario["name"]["last"],
+            email=usuario["email"],
+            gender=usuario["gender"],
+            country=usuario["location"]["country"],
+            city=usuario["location"]["city"],
+            phone=usuario["phone"],
+            cell=usuario["cell"],
+            birth_date=fecha_convertida,
+            age=usuario["dob"]["age"],
+            picture_large=usuario["picture"]["large"],
+            picture_medium=usuario["picture"]["medium"],
+            picture_thumbnail=usuario["picture"]["thumbnail"],
         )
-        count += 1
-    return f"{count} pokemons cargados"
+    return "usuarios cargados"

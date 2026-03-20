@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Usuarios{% endblock %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">Lista de Usuarios</h1>
+
+<div class="row g-4">
+    {% for usuario in pagina %}
+        <div class="col-md-4">
+            <div class="card text-center">
+
+                <img src="{{ usuario.picture_large }}"
+                    class="mx-auto mt-3"
+                    style="width:120px; height:120px; object-fit:cover;">
+
+                <div class="card-body">
+                    <h5>{{ usuario.first_name }} {{ usuario.last_name }}</h5>
+
+                    <a href="{% url 'usuario_detalle' usuario.id %}"
+                       class="btn btn-primary">
+                        Ver
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-center">No hay usuarios</p>
+    {% endfor %}
+</div>
+
+<div class="text-center mt-4">
+    {% if pagina.has_previous %}
+        <a href="?page=1" class="btn btn-secondary">Primera</a>
+        <a href="?page={{ pagina.previous_page_number }}" class="btn btn-secondary">Anterior</a>
+    {% endif pagina.has_previous %}
+
+    <span class="mx-2">
+        Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}
+    </span>
+
+    {% if pagina.has_next %}
+        <a href="?page={{ pagina.next_page_number }}" class="btn btn-secondary">Siguiente</a>
+        <a href="?page={{ pagina.paginator.num_pages }}" class="btn btn-secondary">Última</a>
+    {% endif pagina.has_next %}
+</div>
+
+{% endblock content %}
